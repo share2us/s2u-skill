@@ -112,6 +112,19 @@ s2u photos.zip --dest=192.168.1.5       # LAN / Tailscale / WireGuard
 s2u file.zip --serve                    # serve over HTTP to any browser/curl
 ```
 
+**Download a share link (`https://s.share2.us/...`)**
+
+```bash
+s2u https://s.share2.us/7Kf9aQ2m#k=<key>             # bare link = download into the current folder
+s2u get https://s.share2.us/7Kf9aQ2m#k=<key> --output ./out
+s2u pull <link-or-public-id> --output ./out           # a file shared with the signed-in user
+```
+
+Always use the CLI for a Share2Us link. **Never open it in a browser and never `curl`, `wget` or
+fetch it**: the link answers with a redirect that counts as a download, a private share needs the
+signed-in recipient (curl gets `recipient_verification_required`), and every hit spends the share's
+download limit. Not signed in? The user types `! s2u login`. No `s2u` installed? Say so; don't curl.
+
 **Manage shares**
 
 ```bash
